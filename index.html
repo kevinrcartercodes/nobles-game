@@ -307,7 +307,8 @@ button:focus-visible, [role=button]:focus-visible { outline: 3px solid var(--ter
 
 /* ---------- play: the painted map ---------- */
 .play { position: absolute; inset: 0; overflow: hidden; background: var(--map); }
-.play .grain { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 90% 80% at 50% 45%, rgba(255,250,240,.55) 0%, rgba(235,223,198,0) 60%), linear-gradient(180deg, #EDE2CB, #E6D8BC); filter: url(#paper); }
+.play .grain { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 90% 80% at 50% 45%, rgba(255,250,240,.55) 0%, rgba(235,223,198,0) 60%), linear-gradient(180deg, #EDE2CB, #E6D8BC); filter: url(#paper); will-change: transform; transform: translateZ(0); }
+/* the grain sits on its own layer so it is painted once: without this, every pulsing tile made Safari re-run the full-screen noise filter (9 fps on the board) */
 .ornament { position: absolute; inset: 0; pointer-events: none; color: var(--umber); opacity: .28; z-index: 1; }
 .ornament svg { position: absolute; width: 150px; height: 150px; }
 .ornament .tl { left: -6px; top: -6px; } .ornament .tr { right: -6px; top: -6px; transform: rotate(90deg); } .ornament .br { right: -6px; bottom: -6px; transform: rotate(180deg); } .ornament .bl { left: -6px; bottom: -6px; transform: rotate(270deg); }
