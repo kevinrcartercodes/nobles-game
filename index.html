@@ -642,7 +642,7 @@ input, textarea, [contenteditable] { -webkit-user-select: text; user-select: tex
    shade falls across one side. Choices are plain words, not buttons: the selected row brightens and
    gets a gold rule, and its note shows at the foot. Settings read "Name  ‹ value ›". */
 .mscreen { position: absolute; inset: 0; overflow: hidden; background: #140d08; color: #F4EAD6;
-  --m-ink: #F4EAD6; --m-dim: rgba(244,234,214,.62); --m-faint: rgba(244,234,214,.42); --m-gold: #D7843F; --m-gold-hi: #F0A468; --m-rule: rgba(215,132,63,.32);
+  --m-ink: #F4EAD6; --m-dim: rgba(244,234,214,.62); --m-faint: rgba(244,234,214,.42); --m-gold: #D9B06A; --m-gold-hi: #F3D597; --m-rule: rgba(217,176,106,.32);
   --m-padl: calc(var(--sal) + clamp(16px, 4vw, 64px)); --m-padr: calc(var(--sar) + clamp(16px, 4vw, 64px));
   --m-item: calc(19px * var(--ts)); --m-row: 46px; }
 .mscreen.screen.on { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
@@ -686,10 +686,10 @@ input, textarea, [contenteditable] { -webkit-user-select: text; user-select: tex
 .mi.small { --m-item: calc(13px * var(--ts)); min-height: 40px; }
 .mi .crest { width: 22px; height: 22px; flex: none; }
 .mi::before, .opt::before { content: ""; position: absolute; left: 0; top: 7px; bottom: 7px; width: 2px; background: var(--m-gold); transform: scaleY(0); transition: transform .18s ease; }
-.mi.sel, .opt.sel { background: linear-gradient(90deg, rgba(215,132,63,.2) 0%, rgba(215,132,63,.07) 55%, rgba(215,132,63,0) 100%); }
+.mi.sel, .opt.sel { background: linear-gradient(90deg, rgba(217,176,106,.2) 0%, rgba(217,176,106,.07) 55%, rgba(217,176,106,0) 100%); }
 .mi.sel::before, .opt.sel::before { transform: scaleY(1); }
 .mi.sel { color: var(--m-ink); padding-left: 22px; }
-.mi.sel .t { text-shadow: 0 0 20px rgba(215,132,63,.45); }
+.mi.sel .t { text-shadow: 0 0 20px rgba(217,176,106,.45); }
 .mi.sel .s { color: var(--m-dim); }
 .mi.sel .go { opacity: 1; }
 .mi.gold.sel { color: var(--m-gold-hi); }
@@ -806,7 +806,7 @@ input, textarea, [contenteditable] { -webkit-user-select: text; user-select: tex
 }
 
 /* the seat list sits over the brightest part of a painting: a smoked-glass panel keeps it readable */
-.mbody.two .roster { align-self: start; padding-bottom: 4px; background: linear-gradient(180deg, rgba(16,10,6,.66), rgba(16,10,6,.5)); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: inset 0 1px 0 rgba(215,132,63,.35); }
+.mbody.two .roster { align-self: start; padding-bottom: 4px; background: linear-gradient(180deg, rgba(16,10,6,.66), rgba(16,10,6,.5)); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: inset 0 1px 0 rgba(217,176,106,.35); }
 .mbody.two .roster .opt:last-child { border-bottom: 0; }
 #s-title .mdesc { -webkit-line-clamp: 2 !important; }
 #s-lobby > .haze, #s-online > .haze { background: linear-gradient(90deg, rgba(16,10,6,.94) 0%, rgba(16,10,6,.88) 44%, rgba(16,10,6,.62) 60%, rgba(16,10,6,.12) 80%, rgba(16,10,6,0) 92%),
@@ -830,7 +830,7 @@ input, textarea, [contenteditable] { -webkit-user-select: text; user-select: tex
 /* Kevin 2026-11-17: swapped — the choices on the left over the dark shade, the seat panel on the right, outlined like the in-game turn banner */
 .mbody.two { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); column-gap: clamp(24px, 5vw, 80px); }
 .mbody.two > .mlist:not(.roster) { order: 1; }
-.mbody.two .roster { order: 2; justify-self: end; width: 100%; max-width: 660px; border: 3px solid var(--m-gold); border-radius: var(--r-lg); overflow: hidden; box-shadow: 0 6px 24px rgba(0,0,0,.45), inset 0 1px 0 rgba(215,132,63,.35); }
+.mbody.two .roster { order: 2; justify-self: end; width: 100%; max-width: 660px; border: 3px solid var(--m-gold); border-radius: var(--r-lg); overflow: hidden; box-shadow: 0 6px 24px rgba(0,0,0,.45), inset 0 1px 0 rgba(217,176,106,.35); }
 #s-new > .haze, #s-online > .haze, #s-lobby > .haze, #s-claim > .haze { background: linear-gradient(90deg, rgba(16,10,6,.94) 0%, rgba(16,10,6,.86) 34%, rgba(16,10,6,.6) 58%, rgba(16,10,6,.35) 100%),
   linear-gradient(0deg, rgba(16,10,6,.7) 0%, rgba(16,10,6,0) 24%), linear-gradient(180deg, rgba(16,10,6,.5) 0%, rgba(16,10,6,0) 22%); }
 .mbody.two .roster .mlabel { font-size: calc(13px * var(--ts)); padding-top: 12px; padding-bottom: 10px; }
@@ -873,7 +873,7 @@ input, textarea, [contenteditable] { -webkit-user-select: text; user-select: tex
 #s-title .mi { text-align: right; padding-left: 16px; padding-right: 16px; transition: color .16s ease, background-color .2s ease, padding-right .18s ease; }
 #s-title .mi .t { justify-content: flex-end; }
 #s-title .mi::before { left: auto; right: 0; }
-#s-title .mi.sel { padding-left: 16px; padding-right: 22px; background: linear-gradient(270deg, rgba(215,132,63,.2) 0%, rgba(215,132,63,.07) 55%, rgba(215,132,63,0) 100%); }
+#s-title .mi.sel { padding-left: 16px; padding-right: 22px; background: linear-gradient(270deg, rgba(217,176,106,.2) 0%, rgba(217,176,106,.07) 55%, rgba(217,176,106,0) 100%); }
 #s-title .mi:active .t { transform: translateX(-2px); }
 #s-title .mfoot { justify-content: flex-end; text-align: right; padding-right: calc(var(--m-padr) + 16px); }
 #s-title .mi .t { margin-right: -.16em; }
@@ -913,7 +913,7 @@ input, textarea, [contenteditable] { -webkit-user-select: text; user-select: tex
 
 /* ===== Kevin 2026-12-02 ===== */
 /* Accents take the orange of the castle roofs in the title painting (was a pale gold). */
-:root { --roof: #D7843F; --roof-hi: #F0A468; --roof-dk: #A85A26; }
+:root { --roof: #D9B06A; --roof-hi: #F3D597; --roof-dk: #A85A26; }
 
 /* Title: the menu sits closer to the right edge, and the choices are a size larger. */
 #s-title { --m-padr: calc(var(--sar) + clamp(6px, 1.4vw, 22px)); }
@@ -948,7 +948,7 @@ input, textarea, [contenteditable] { -webkit-user-select: text; user-select: tex
 .veil > .card .corner { color: var(--roof); opacity: .7; }
 .card.event .art, .victory.hasart .vart { border-right: 2px solid var(--roof); background: #1a110b; }
 .card.event .body { gap: 8px; padding: 22px 28px 20px; }
-.card.event .catpill { height: auto; padding: 0 0 8px; border: 0; border-bottom: 1px solid rgba(215,132,63,.4); border-radius: 0; background: none; gap: 10px;
+.card.event .catpill { height: auto; padding: 0 0 8px; border: 0; border-bottom: 1px solid rgba(217,176,106,.4); border-radius: 0; background: none; gap: 10px;
   font: 700 calc(12px * var(--ts))/1 Cinzel, var(--display) !important; letter-spacing: .26em; text-transform: uppercase; color: var(--roof-hi); }
 .card.event .catpill .ico { color: var(--roof-hi); }
 .card.event h3, .victory h1 { font-family: Cinzel, var(--display); font-weight: 700; letter-spacing: .08em; color: #F4EAD6; text-shadow: 0 2px 14px rgba(0,0,0,.5); }
@@ -985,6 +985,67 @@ input, textarea, [contenteditable] { -webkit-user-select: text; user-select: tex
 #s-new #setup-opts .opt .k { overflow: visible; text-overflow: clip; }
 #s-new #setup-opts .opt .v b { min-width: 4.8em; }
 @container (max-width: 760px) { #s-new .mbody.two { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }
+
+/* Kevin 2026-12-02 (later): "Black looks bad. Keep light like rest but keep style of design."
+   Pop-ups and tips are parchment like the in-game HUD; the orange frame, Cinzel capitals,
+   italic text and flat buttons stay. Orange text on parchment uses the deeper roof tone. */
+.veil > .card { background: linear-gradient(180deg, #FBF6EC 0%, #F3EADA 100%); color: #2B2118; box-shadow: 0 18px 50px rgba(40,25,12,.45), inset 0 1px 0 rgba(255,255,255,.7); }
+.veil > .card::after { opacity: .45; }
+.card.event .art, .victory.hasart .vart { background: var(--paper-2); }
+.card.event .catpill, .card.event .catpill .ico { color: var(--roof-dk); }
+.card.event .catpill { border-bottom-color: rgba(168,90,38,.35); }
+.card.event h3, .victory h1 { color: #2B2118; text-shadow: none; }
+.card.event p, .victory p { color: #5A4632; }
+.victory p b { color: var(--roof-dk); }
+.veil > .card .btn { background: rgba(255,255,255,.5); border-color: rgba(107,74,51,.45); color: #2B2118; }
+.veil > .card .btn:active { background: rgba(107,74,51,.12); }
+.vbanner, .vbanner.win { color: var(--roof-dk); }
+.vbanner.lose { color: #7A6450; }
+#victory .vshare { background: rgba(255,255,255,.5); color: var(--roof-dk); }
+.veil.soft, #v-victory { background: rgba(46,36,28,.45); }
+.veil.opaque { background: radial-gradient(ellipse at 50% 40%, #FBF6EC 0%, #EFE4CF 80%); }
+.handoff, .handoff h2 { color: #2B2118; }
+.handoff p { color: #5A4632; }
+.spot .callout { background: rgba(251,246,236,.98); color: #2B2118; }
+.spot .callout b { color: var(--roof-dk); }
+
+/* Kevin 2026-12-02 (later still): back to the gold, not the orange, everywhere. */
+:root { --roof: #D9B06A; --roof-hi: #F3D597; --roof-dk: #8C6A1F; }
+.veil > .card .primary, .handoff .primary, .spot .next { background: #D9B06A; color: #2B2118; box-shadow: 0 3px 0 #A9853F, 0 8px 18px rgba(60,40,20,.25); }
+
+/* Title: all the words sit closer to the right edge (half the notch margin; the menu rows lose their inner pad). */
+#s-title { --m-padr: calc(var(--sar) * .6 + 8px); }
+#s-title .mi { padding-right: 4px; }
+#s-title .mi.sel { padding-right: 12px; }
+#s-title .mfoot { padding-right: calc(var(--m-padr) + 4px); }
+
+/* New game on a phone (Kevin: "formatting all weird"): the notch margins left the seat box too
+   narrow, so "Human"/"Computer" were cut off. Two equal columns, values that can shrink. */
+@container (max-width: 1000px) {
+  #s-new .mbody.two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(14px, 3vw, 32px); }
+  #s-new .mbody.two .roster .opt { padding-left: 14px; }
+  #s-new .mbody.two .roster .opt .v b { min-width: 0; width: 5.6em; font-size: calc(19px * var(--ts)); }
+  #s-new .mbody.two .roster .opt .k { font-size: calc(15px * var(--ts)); }
+  #s-new #setup-opts .opt .v b { min-width: 0; width: 5.4em; }
+}
+/* ... the words on the left are larger ... */
+#s-new #setup-opts .opt .k { font-size: calc(21px * var(--ts)); letter-spacing: .1em; overflow: visible; }
+#s-new #setup-opts .opt .v b { font-size: calc(24px * var(--ts)); }
+#s-new #setup-opts .mi { --m-item: calc(28px * var(--ts)); }
+/* ... and the arrows and Back are obvious: ringed buttons, always at full strength. */
+.mscreen .opt .arr { width: 34px !important; height: 34px !important; margin: 0 3px; border-radius: 50%; border: 1.5px solid rgba(217,176,106,.75); background: rgba(16,10,6,.45);
+  display: inline-grid; place-items: center; font-size: calc(24px * var(--ts)); line-height: 1; padding-bottom: 3px; color: #F3D597; opacity: .9; }
+.mscreen .opt.sel .arr { opacity: 1; background: rgba(217,176,106,.25); }
+.mscreen .opt .arr[aria-disabled="true"] { opacity: .22 !important; }
+.mback { min-height: 44px; padding: 0 18px 0 12px; border: 1.5px solid rgba(217,176,106,.8); border-radius: 22px; background: rgba(16,10,6,.55);
+  font-size: calc(15px * var(--ts)) !important; color: #F4EAD6 !important; }
+.mback b { font-size: calc(30px * var(--ts)); color: #F3D597; }
+/* each setting on the left is two lines: the name, then ‹ value › under it, so both can be large */
+#s-new #setup-opts .opt { grid-template-columns: minmax(0, 1fr); row-gap: 4px; padding-top: 8px; padding-bottom: 8px; min-height: 0; }
+#s-new #setup-opts .opt .v { justify-content: flex-start; margin-left: -4px; }
+#s-new #setup-opts .opt .v b { width: auto; min-width: 5.2em; text-align: center; }
+#s-new #setup-opts .opt .k { font-size: calc(19px * var(--ts)); }
+@container (max-height: 400px) { #s-new #setup-opts .opt { padding-top: 5px; padding-bottom: 5px; row-gap: 2px; } #s-new #setup-opts .mi { min-height: 46px; } }
 
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -6575,7 +6636,7 @@ function spotPlace(k, target) {
   else { const s = toScreen(target.hex); cx = s.x; cy = s.y; rad = (target.radius || 0.9) * HW * view.s; }
   const svg = $('spot-svg');
   svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-  svg.innerHTML = `<defs><mask id="spot-m"><rect width="${w}" height="${h}" fill="#fff"/><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rad.toFixed(1)}" fill="#000"/></mask></defs><rect width="${w}" height="${h}" fill="rgba(14,10,7,.72)" mask="url(#spot-m)"/><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rad.toFixed(1)}" fill="none" stroke="#D7843F" stroke-width="2.5" opacity=".95"/>`;
+  svg.innerHTML = `<defs><mask id="spot-m"><rect width="${w}" height="${h}" fill="#fff"/><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rad.toFixed(1)}" fill="#000"/></mask></defs><rect width="${w}" height="${h}" fill="rgba(14,10,7,.72)" mask="url(#spot-m)"/><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rad.toFixed(1)}" fill="none" stroke="#D9B06A" stroke-width="2.5" opacity=".95"/>`;
   const box = $('spot-text'); box.innerHTML = tipText(k, target);
   box.className = 'callout';
   const bw = Math.min(400, w * 0.48);
