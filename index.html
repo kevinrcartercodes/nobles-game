@@ -642,7 +642,7 @@ input, textarea, [contenteditable] { -webkit-user-select: text; user-select: tex
    shade falls across one side. Choices are plain words, not buttons: the selected row brightens and
    gets a gold rule, and its note shows at the foot. Settings read "Name  ‹ value ›". */
 .mscreen { position: absolute; inset: 0; overflow: hidden; background: #140d08; color: #F4EAD6;
-  --m-ink: #F4EAD6; --m-dim: rgba(244,234,214,.62); --m-faint: rgba(244,234,214,.42); --m-gold: #D9B06A; --m-gold-hi: #F3D597; --m-rule: rgba(217,176,106,.32);
+  --m-ink: #F4EAD6; --m-dim: rgba(244,234,214,.62); --m-faint: rgba(244,234,214,.42); --m-gold: #D7843F; --m-gold-hi: #F0A468; --m-rule: rgba(215,132,63,.32);
   --m-padl: calc(var(--sal) + clamp(16px, 4vw, 64px)); --m-padr: calc(var(--sar) + clamp(16px, 4vw, 64px));
   --m-item: calc(19px * var(--ts)); --m-row: 46px; }
 .mscreen.screen.on { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
@@ -686,10 +686,10 @@ input, textarea, [contenteditable] { -webkit-user-select: text; user-select: tex
 .mi.small { --m-item: calc(13px * var(--ts)); min-height: 40px; }
 .mi .crest { width: 22px; height: 22px; flex: none; }
 .mi::before, .opt::before { content: ""; position: absolute; left: 0; top: 7px; bottom: 7px; width: 2px; background: var(--m-gold); transform: scaleY(0); transition: transform .18s ease; }
-.mi.sel, .opt.sel { background: linear-gradient(90deg, rgba(217,176,106,.2) 0%, rgba(217,176,106,.07) 55%, rgba(217,176,106,0) 100%); }
+.mi.sel, .opt.sel { background: linear-gradient(90deg, rgba(215,132,63,.2) 0%, rgba(215,132,63,.07) 55%, rgba(215,132,63,0) 100%); }
 .mi.sel::before, .opt.sel::before { transform: scaleY(1); }
 .mi.sel { color: var(--m-ink); padding-left: 22px; }
-.mi.sel .t { text-shadow: 0 0 20px rgba(217,176,106,.45); }
+.mi.sel .t { text-shadow: 0 0 20px rgba(215,132,63,.45); }
 .mi.sel .s { color: var(--m-dim); }
 .mi.sel .go { opacity: 1; }
 .mi.gold.sel { color: var(--m-gold-hi); }
@@ -806,7 +806,7 @@ input, textarea, [contenteditable] { -webkit-user-select: text; user-select: tex
 }
 
 /* the seat list sits over the brightest part of a painting: a smoked-glass panel keeps it readable */
-.mbody.two .roster { align-self: start; padding-bottom: 4px; background: linear-gradient(180deg, rgba(16,10,6,.66), rgba(16,10,6,.5)); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: inset 0 1px 0 rgba(217,176,106,.35); }
+.mbody.two .roster { align-self: start; padding-bottom: 4px; background: linear-gradient(180deg, rgba(16,10,6,.66), rgba(16,10,6,.5)); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: inset 0 1px 0 rgba(215,132,63,.35); }
 .mbody.two .roster .opt:last-child { border-bottom: 0; }
 #s-title .mdesc { -webkit-line-clamp: 2 !important; }
 #s-lobby > .haze, #s-online > .haze { background: linear-gradient(90deg, rgba(16,10,6,.94) 0%, rgba(16,10,6,.88) 44%, rgba(16,10,6,.62) 60%, rgba(16,10,6,.12) 80%, rgba(16,10,6,0) 92%),
@@ -830,7 +830,7 @@ input, textarea, [contenteditable] { -webkit-user-select: text; user-select: tex
 /* Kevin 2026-11-17: swapped — the choices on the left over the dark shade, the seat panel on the right, outlined like the in-game turn banner */
 .mbody.two { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); column-gap: clamp(24px, 5vw, 80px); }
 .mbody.two > .mlist:not(.roster) { order: 1; }
-.mbody.two .roster { order: 2; justify-self: end; width: 100%; max-width: 660px; border: 3px solid var(--m-gold); border-radius: var(--r-lg); overflow: hidden; box-shadow: 0 6px 24px rgba(0,0,0,.45), inset 0 1px 0 rgba(217,176,106,.35); }
+.mbody.two .roster { order: 2; justify-self: end; width: 100%; max-width: 660px; border: 3px solid var(--m-gold); border-radius: var(--r-lg); overflow: hidden; box-shadow: 0 6px 24px rgba(0,0,0,.45), inset 0 1px 0 rgba(215,132,63,.35); }
 #s-new > .haze, #s-online > .haze, #s-lobby > .haze, #s-claim > .haze { background: linear-gradient(90deg, rgba(16,10,6,.94) 0%, rgba(16,10,6,.86) 34%, rgba(16,10,6,.6) 58%, rgba(16,10,6,.35) 100%),
   linear-gradient(0deg, rgba(16,10,6,.7) 0%, rgba(16,10,6,0) 24%), linear-gradient(180deg, rgba(16,10,6,.5) 0%, rgba(16,10,6,0) 22%); }
 .mbody.two .roster .mlabel { font-size: calc(13px * var(--ts)); padding-top: 12px; padding-bottom: 10px; }
@@ -873,7 +873,7 @@ input, textarea, [contenteditable] { -webkit-user-select: text; user-select: tex
 #s-title .mi { text-align: right; padding-left: 16px; padding-right: 16px; transition: color .16s ease, background-color .2s ease, padding-right .18s ease; }
 #s-title .mi .t { justify-content: flex-end; }
 #s-title .mi::before { left: auto; right: 0; }
-#s-title .mi.sel { padding-left: 16px; padding-right: 22px; background: linear-gradient(270deg, rgba(217,176,106,.2) 0%, rgba(217,176,106,.07) 55%, rgba(217,176,106,0) 100%); }
+#s-title .mi.sel { padding-left: 16px; padding-right: 22px; background: linear-gradient(270deg, rgba(215,132,63,.2) 0%, rgba(215,132,63,.07) 55%, rgba(215,132,63,0) 100%); }
 #s-title .mi:active .t { transform: translateX(-2px); }
 #s-title .mfoot { justify-content: flex-end; text-align: right; padding-right: calc(var(--m-padr) + 16px); }
 #s-title .mi .t { margin-right: -.16em; }
@@ -910,6 +910,81 @@ input, textarea, [contenteditable] { -webkit-user-select: text; user-select: tex
 #lobby-seats .opt .k .no, #claim-seats .opt .k .no { min-width: 2em; }
 #lobby-seats .opt:not(.static) .k { overflow: visible; min-width: 2em; }
 #lobby-seats .opt:not(.static) .v b { min-width: 4.6em; }
+
+/* ===== Kevin 2026-12-02 ===== */
+/* Accents take the orange of the castle roofs in the title painting (was a pale gold). */
+:root { --roof: #D7843F; --roof-hi: #F0A468; --roof-dk: #A85A26; }
+
+/* Title: the menu sits closer to the right edge, and the choices are a size larger. */
+#s-title { --m-padr: calc(var(--sar) + clamp(6px, 1.4vw, 22px)); }
+#s-title .mi { --m-item: calc(25px * var(--ts)); min-height: 54px; }
+@container (max-height: 440px) { #s-title .mi { --m-item: calc(23px * var(--ts)); min-height: 46px; } }
+@container (max-height: 390px) { #s-title .mi { --m-item: calc(22px * var(--ts)); min-height: 43px; } }
+
+/* New game: the settings on the left are a size larger ... */
+#s-new #setup-opts .opt { min-height: calc(var(--m-row) + 10px); }
+#s-new #setup-opts .opt .k { font-size: calc(18px * var(--ts)); letter-spacing: .14em; }
+#s-new #setup-opts .opt .v b { font-size: calc(23px * var(--ts)); }
+#s-new #setup-opts .opt .arr { font-size: calc(34px * var(--ts)); }
+#s-new #setup-opts .mi { --m-item: calc(25px * var(--ts)); min-height: calc(var(--m-row) + 10px); }
+@container (max-width: 760px) {
+  #s-new #setup-opts .opt .k { font-size: calc(15px * var(--ts)); letter-spacing: .1em; }
+  #s-new #setup-opts .opt .v b { font-size: calc(20px * var(--ts)); min-width: 4.6em; }
+}
+/* ... and every seat shows inside its box, six included: the rows give up height instead of scrolling. */
+#s-new .roster { overflow: hidden; }
+#s-new #seats { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+#s-new #seats .opt { flex: 0 1 calc(var(--m-row) + 8px); min-height: 28px; }
+#s-new #seats.many .opt .v b { font-size: calc(19px * var(--ts)); }
+#s-new #seats.many .opt .k { font-size: calc(15px * var(--ts)); }
+#s-new #seats.many .opt .arr { height: 30px; }
+
+/* Pop-ups (house, turn card, victory, hand-over) look like the menus and the paintings: dark
+   smoked panel, roof-orange frame, Cinzel capitals, Cormorant text, no app-style pills. */
+.veil.soft, #v-victory { background: rgba(14,9,6,.6); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.veil > .card { background: linear-gradient(180deg, rgba(34,23,15,.97) 0%, rgba(20,13,8,.97) 100%); color: #F4EAD6; border: 2px solid var(--roof); border-radius: 12px;
+  box-shadow: 0 18px 50px rgba(0,0,0,.6), inset 0 1px 0 rgba(240,164,104,.25); }
+.veil > .card::after { inset: 6px; border-radius: 8px; border-color: var(--roof); opacity: .32; }
+.veil > .card .corner { color: var(--roof); opacity: .7; }
+.card.event .art, .victory.hasart .vart { border-right: 2px solid var(--roof); background: #1a110b; }
+.card.event .body { gap: 8px; padding: 22px 28px 20px; }
+.card.event .catpill { height: auto; padding: 0 0 8px; border: 0; border-bottom: 1px solid rgba(215,132,63,.4); border-radius: 0; background: none; gap: 10px;
+  font: 700 calc(12px * var(--ts))/1 Cinzel, var(--display) !important; letter-spacing: .26em; text-transform: uppercase; color: var(--roof-hi); }
+.card.event .catpill .ico { color: var(--roof-hi); }
+.card.event h3, .victory h1 { font-family: Cinzel, var(--display); font-weight: 700; letter-spacing: .08em; color: #F4EAD6; text-shadow: 0 2px 14px rgba(0,0,0,.5); }
+.card.event h3 { font-size: calc(30px * var(--ts)); line-height: 1.1; margin: 6px 0 2px; }
+.card.event p, .victory p { font-family: var(--display); font-style: italic; font-weight: 500; font-size: calc(21px * var(--ts)); line-height: 1.3; color: rgba(244,234,214,.82); }
+.card.event p.long { font-size: calc(18px * var(--ts)); }
+.victory p b { color: var(--roof-hi); font-style: normal; font-family: Cinzel, var(--display); letter-spacing: .06em; }
+.veil > .card .primary, .handoff .primary { min-height: 50px; border-radius: 6px; background: var(--roof); color: #1B110A; border: 0; box-shadow: 0 3px 0 var(--roof-dk), 0 8px 18px rgba(0,0,0,.35);
+  font: 700 calc(15px * var(--ts))/1 Cinzel, var(--display) !important; letter-spacing: .18em; text-transform: uppercase; }
+.veil > .card .primary:active, .handoff .primary:active { transform: translateY(3px); box-shadow: 0 0 0 var(--roof-dk), 0 4px 10px rgba(0,0,0,.35); }
+.veil > .card .btn { min-height: 50px; border-radius: 6px; background: rgba(244,234,214,.04); border: 1.5px solid rgba(244,234,214,.38); color: #F4EAD6; box-shadow: none;
+  font: 700 calc(14px * var(--ts))/1 Cinzel, var(--display) !important; letter-spacing: .16em; text-transform: uppercase; }
+.veil > .card .btn:active { background: rgba(244,234,214,.12); }
+.vbanner, .vbanner.lose { display: flex; align-items: center; gap: 14px; padding: 0; margin: 0; border-radius: 0; background: none; box-shadow: none;
+  font: 700 calc(15px * var(--ts))/1 Cinzel, var(--display); letter-spacing: .3em; text-transform: uppercase; color: var(--roof-hi); }
+.vbanner::before, .vbanner::after { content: ""; width: 40px; height: 1px; background: currentColor; opacity: .6; }
+.vbanner.lose { color: rgba(244,234,214,.66); }
+#victory .vshare { background: none; border: 1.5px solid var(--roof); color: var(--roof-hi); }
+/* hand the phone over: a dark screen, not a white page */
+.veil.opaque { background: radial-gradient(ellipse at 50% 40%, #2a1c12 0%, #140d08 75%); }
+.handoff { color: #F4EAD6; }
+.handoff h2 { font-family: Cinzel, var(--display); letter-spacing: .08em; color: #F4EAD6; }
+.handoff p { font-family: var(--display); font-style: italic; font-size: calc(21px * var(--ts)); color: rgba(244,234,214,.8); }
+.handoff .primary .ico { color: #1B110A; }
+/* the tip spotlight's callout uses the same panel */
+.spot .callout { background: rgba(24,16,10,.96); color: #F4EAD6; border: 2px solid var(--roof); border-radius: 10px; font-family: var(--display); font-size: calc(17px * var(--ts)); line-height: 1.28; padding: 10px 14px; }
+.spot .callout b { color: var(--roof-hi); }
+.spot .callout.below::after { border-bottom-color: var(--roof); }
+.spot .callout.above::after { border-top-color: var(--roof); }
+.spot .next { background: var(--roof); color: #1B110A; border-radius: 6px; box-shadow: 0 3px 0 var(--roof-dk); font: 700 calc(15px * var(--ts))/1 Cinzel, var(--display); letter-spacing: .18em; text-transform: uppercase; }
+.card.event .actions .primary { border-radius: 6px; font-family: Cinzel, var(--display); }
+/* the larger setting names need a wider column, and never an ellipsis */
+#s-new .mbody.two { grid-template-columns: minmax(0, 470px) minmax(0, 1fr); }
+#s-new #setup-opts .opt .k { overflow: visible; text-overflow: clip; }
+#s-new #setup-opts .opt .v b { min-width: 4.8em; }
+@container (max-width: 760px) { #s-new .mbody.two { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }
 
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -1976,7 +2051,16 @@ function generateMap(numPlayers) {
   const centers = [[0, 0], ...homeCenters(numPlayers)];
   const R = Math.max(...centers.map(([q, r]) => hexDist({ q, r }, { q: 0, r: 0 })));
 
-  const homePool   = { grass: 0.80, forest: 0.14, mountain: 0.03, lake: 0.03 };
+  // Every game draws a lie of the land, so boards don't all look alike: open meadow, wooded
+  // country, or hill country with more rock and water. All provinces roll from the same pool and
+  // the equal-land ridge below evens out the mountains, so no house is favoured.
+  const LANDS = [
+    { grass: 0.80, forest: 0.14, mountain: 0.03, lake: 0.03 },
+    { grass: 0.64, forest: 0.28, mountain: 0.04, lake: 0.04 },
+    { grass: 0.70, forest: 0.12, mountain: 0.10, lake: 0.08 },
+    { grass: 0.72, forest: 0.20, mountain: 0.02, lake: 0.06 },
+  ];
+  const homePool   = LANDS[Math.floor(rand() * LANDS.length)];
   const centerPool = { grass: 0.52, forest: 0.24, mountain: 0.08, lake: 0.16 };
 
   // The board is every hex within reach of a home, plus everything inside the ring so the middle
@@ -2372,7 +2456,8 @@ function newGame(playerConfigs, difficulty = 'medium') {
   // Difficulty-based starting gold for AI. Brutal gets the same +10g as Hard —
   // its edge is strategy, not resources, but without the bonus it would feel
   // EASIER than Hard in practice (Hard's +10g matters more than its aggression).
-  const aiGoldBonus = (difficulty === 'hard' || difficulty === 'brutal') ? 10 : difficulty === 'easy' ? -5 : 0;
+  // Merciless (above Brutal): Brutal's play with a richer start and +2 gold a turn.
+  const aiGoldBonus = difficulty === 'merciless' ? 20 : (difficulty === 'hard' || difficulty === 'brutal') ? 10 : difficulty === 'easy' ? -5 : 0;
   players.forEach(p => { if (p.ai) p.gold = Math.max(5, p.gold + aiGoldBonus); });
 
   // Roll for first player. Seat order stays fixed (P0 keeps their color),
@@ -3083,6 +3168,7 @@ function collectIncome(g, p) {
     }
   }
   if (p.house.key === 'chancellor') income += 2;
+  if (p.ai && g.difficulty === 'merciless') income += 2;
   p.gold += income;
   return income;
 }
@@ -3286,7 +3372,7 @@ function aiPlaceCastle(g, p) {
 }
 
 function aiAct(g, p) {
-  if (g.difficulty === 'brutal') return aiActBrutal(g, p);
+  if (g.difficulty === 'brutal' || g.difficulty === 'merciless') return aiActBrutal(g, p);
   // Strategy: expand toward unclaimed, build holdings when affordable, attack if RPS-favorable
   const myUnits = g.hexes.filter(h => h.unit && h.unit.owner === p.id);
 
@@ -3365,7 +3451,7 @@ function aiAct(g, p) {
 }
 
 function aiSpend(g, p) {
-  if (g.difficulty === 'brutal') return aiSpendBrutal(g, p);
+  if (g.difficulty === 'brutal' || g.difficulty === 'merciless') return aiSpendBrutal(g, p);
   const army = countUnits(g, p.id);
 
   // Reserve gold for supply — paid at end of turn, AFTER spending.
@@ -4742,6 +4828,7 @@ const DIFFS = [
   ['medium', 'Medium', 'A balanced computer'],
   ['hard', 'Hard', 'Aggressive, starts with extra gold'],
   ['brutal', 'Brutal', 'Plays to win. Storms castles.'],
+  ['merciless', 'Merciless', 'Brutal, with a richer start and +2 gold a turn'],
 ];
 const UNIT_LABEL = { spearman: 'Spearman', bowman: 'Bowman', knight: 'Knight' };
 const HOLD_LABEL = { castle: 'Castle', village: 'Village', outpost: 'Outpost' };
@@ -4912,7 +4999,11 @@ function showScreen(name) {
 function goBack() { showScreen(ui.prev === 'play' && game ? 'play' : 'title'); }
 
 // ---------------------------------------------------------------- new game screen
-const setup = { count: 4, diff: 'medium', seats: [false, true, true, true, true, true], locked: 0 };  // seats[i] = ai?; locked = seats already claimed in a room
+// Someone who has never played starts on Tutorial. Players from before this rule already have
+// nobles-tips-done (set on their first game), so the first launch with it marks them as played.
+if (!lsGet('nobles-v2')) { if (lsGet('nobles-tips-done')) lsSet('nobles-played', '1'); lsSet('nobles-v2', '1'); }
+const firstDiff = () => { const d = lsGet('nobles-diff'); return lsGet('nobles-played') ? (DIFFS.some(x => x[0] === d) && d !== 'tutorial' ? d : 'medium') : 'tutorial'; };
+const setup = { count: 4, diff: firstDiff(), seats: [false, true, true, true, true, true], locked: 0 };  // seats[i] = ai?; locked = seats already claimed in a room
 function renderSetup() {
   const di = Math.max(0, DIFFS.findIndex(d => d[0] === setup.diff));
   $('setup-opts').innerHTML = [
@@ -4920,6 +5011,7 @@ function renderSetup() {
     optRow({ key: 'diff', label: 'Computer', values: DIFFS.map(d => [d[0], d[1]]), cur: setup.diff, act: k => `diff:${k}`, desc: DIFFS[di][2] + '.' }),
     `<button class="mi gold" data-row="start" data-act="start" data-desc="Houses and their powers are dealt at random."><span class="t">Begin</span></button>`,
   ].join('');
+  $('seats').classList.toggle('many', setup.count >= 5);
   $('seats').innerHTML = SEATS.slice(0, setup.count).map((s, i) => optRow({
     key: 'seat' + i, label: `<span class="no">${ROMAN[i]}</span>`, aria: `Seat ${i + 1}`,
     values: i < setup.locked ? [['h', seatName(i)]] : [['human', 'Human'], ['ai', 'Computer']],
@@ -5001,10 +5093,32 @@ function tipsDecision(difficulty, humans) {
   lsSet('nobles-tips-done', '1');
   return true;
 }
+// Kevin 2026-12-02: "not truly random — I'm always bottom left, same house, same cards". The
+// dice were random, but seat I always got the same home, and a 1-in-6 house repeats often enough
+// to feel rigged. So: the seats are shuffled round the board, the human is never dealt one of their
+// last two houses, and the cards that opened the last game go to the bottom of the deck.
+function dealGame(players, difficulty) {
+  const order = players.map((p, i) => i);
+  for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  const seated = order.map(i => players[i]);
+  let recent = {}; try { recent = JSON.parse(lsGet('nobles-recent') || '{}') || {}; } catch (e) {}
+  const oldHouses = recent.houses || [], oldCards = recent.cards || [];
+  let g = null;
+  for (let tries = 0; tries < 12; tries++) {
+    g = E.createGame({ players: seated, difficulty });
+    const you = g.players.find(p => !p.ai);
+    if (!you || !oldHouses.includes(you.house.key)) break;
+  }
+  // the deck is drawn from the end: last game's openers move to the front (the bottom)
+  if (oldCards.length) { const old = g.eventDeck.filter(e => oldCards.includes(e.name)); g.eventDeck = [...old, ...g.eventDeck.filter(e => !oldCards.includes(e.name))]; }
+  const you = g.players.find(p => !p.ai);
+  lsSet('nobles-recent', JSON.stringify({ houses: [you ? you.house.key : null, ...oldHouses].filter(Boolean).slice(0, 2), cards: g.eventDeck.slice(-4).map(e => e.name) }));
+  return g;
+}
 function startGame() {
   const players = SEATS.slice(0, setup.count).map((s, i) => ({ ai: !!setup.seats[i] }));
   const humans = players.filter(p => !p.ai).length;
-  game = E.createGame({ players, difficulty: setup.diff });
+  game = dealGame(players, setup.diff);
   if (online()) {
     // Seats go to the players in join order; any seat left over is the
     // computer's. Online.isMine() reads these ids to gate every tap.
@@ -6067,7 +6181,8 @@ async function humanTurnBegins() {
   if (!game || ui.screen !== 'play') return;
   const p = me();
   ui.turnStamp = `${game.round}:${game.turn}:${game.phase}`;
-  ui.skip = false; ui.aiTurn = false; ui.remoteTurn = false; ui.tipHold = false; clearTimeout(capTimer); $('toast').hidden = true;
+  ui.skip = false; ui.aiTurn = false; ui.remoteTurn = false; ui.tipHold = false; ui.turnTips = new Set(); clearTimeout(capTimer); $('toast').hidden = true;
+  if (game.round >= 4 && !p.ai) lsSet('nobles-played', '1');
   clearSel(); closeSheet();
   if (!online() && ui.humans > 1 && ui.lastHuman !== p.id) { renderBoard(); await handoff(p); }
   ui.lastHuman = p.id;
@@ -6297,6 +6412,7 @@ function handoff(p) {
 }
 async function showVictory() {
   const v = game.victory; if (!v) return;
+  lsSet('nobles-played', '1');
   const w = v.winner; clearSel(); closeSheet(); spotHide(); renderAll();
   $('board-wrap').classList.add('grey');
   haptic('success'); screenShake();
@@ -6343,30 +6459,97 @@ const TIPS = {
   combat:   { text: 'Spear beats knight, knight beats bow, bow beats spear.' },
   conquest: { text: 'Take a castle and you win outright.' },
 };
+// Tutorial difficulty (Kevin 2026-12-02: "more explicit through the first many turns on when to
+// build, what to click, what units defeat which, how turn cards and forest work"). For the first
+// TUTOR_ROUNDS rounds the step tips come back every turn, in the order a turn is played; the
+// lessons show once, the first time they matter, and name the actual units on the board.
+const TUTOR_ROUNDS = 8;
+const TUTOR_STEPS = new Set(['firstTurn', 'movement', 'building', 'recruit', 'outpost', 'endTurn']);
+const UNIT_BEATS = { spearman: 'knight', knight: 'bowman', bowman: 'spearman' };
+const UNIT_LOSES = { spearman: 'bowman', knight: 'spearman', bowman: 'knight' };
+const ul = t => UNIT_LABEL[t] || t;
+const ulp = t => ({ spearman: 'Spearmen', bowman: 'Bowmen', knight: 'Knights' })[t] || t;
+const stop = t => /[.!?]$/.test(t.trim()) ? t.trim() : t.trim() + '.';
+const TUTOR = {
+  welcome:  { text: '<b>Place your castle:</b> tap a lit tile in your home province. Your castle pays you and recruits your army. If it falls, you are out.', tap: true },
+  firstTurn:{ text: c => `<b>Move:</b> tap your ${ul(c.unit)} (circled). The tiles it can reach light up.${c.round > 1 ? ' Do this for each unit.' : ''}`, tap: true },
+  movement: { text: c => `<b>Tap a lit tile.</b> Where you step becomes your fief, and fiefs pay gold every turn.${c.unit === 'knight' ? ' Knights move two and claim both.' : ''}`, tap: true },
+  gold:     { text: 'This is your gold. Every fief, village and your castle add to it at the start of each turn.' },
+  building: { text: c => `<b>Build now: you have ${c.gold} gold.</b> ${c.why} Tap your castle to recruit.`, tap: true },
+  recruit:  { text: '<b>Pick a unit.</b> Spearman 20g beats Knights. Bowman 25g beats Spearmen and can shoot. Knight 30g beats Bowmen and moves two.', tap: true },
+  outpost:  { text: c => `<b>Build an outpost (20g).</b> ${c.why} Tap your ${ul(c.unit)}, then <b>Outpost</b>. Outposts add people, one way to win.`, tap: true },
+  supply:   { text: 'Each unit costs <b>1 gold per tile</b> back to your castle or a village, paid when you end your turn. Cut off from home, it deserts.' },
+  endTurn:  { text: '<b>All done? Tap End turn.</b> You pay supply, then the other houses move.', tap: true },
+  bowman:   { text: 'Bowmen can <b>move, then shoot</b> a neighbour: select the bowman and tap <b>Shoot</b>.' },
+  event:    { text: c => `<b>The turn card</b> changes the rules for everyone, every round. This one: <i>${esc(stop(c.effect))}</i> Tap it to reread.` },
+  forest:   { text: '<b>Forest</b> ends a unit\'s move. A defender in a forest wins a tie: a strong place to hold.' },
+  matchup:  { text: c => `<b>Enemy ${ul(c.foe)}.</b> ${ulp(UNIT_LOSES[c.foe])} beat ${ulp(c.foe)}; ${ulp(c.foe)} beat ${ulp(UNIT_BEATS[c.foe])}. Same type: both fall. ${c.counter ? `Your ${ul(c.counter)} wins: move onto it.` : `A ${ul(UNIT_LOSES[c.foe])} would win.`}` },
+  siege:    { text: 'A unit on or next to an enemy holding knocks down a wall each round. Zero walls with you on it: it is yours.' },
+  combat:   { text: 'Spear beats knight, knight beats bow, bow beats spear.' },
+  conquest: { text: '<b>An enemy castle.</b> Break its walls and stand on it: taking a castle wins the game outright.' },
+};
+const tutoring = () => game && game.difficulty === 'tutorial' && ui.tipsOn;
+const tipDef = k => (tutoring() && TUTOR[k]) || TIPS[k];
+function tipText(k, target) { const t = tipDef(k).text; return typeof t === 'function' ? t(target || {}) : t; }
 function tipCandidate(current) {
-  const p = me(); const shown = game.tutorialShown; const want = k => k === current || !shown.has(k);
+  const p = me(); const shown = game.tutorialShown;
+  const tut = tutoring() && game.round <= TUTOR_ROUNDS;
+  const turnSeen = ui.turnTips || new Set();
+  const want = k => k === current || (tut && TUTOR_STEPS.has(k) ? !turnSeen.has(k) : !shown.has(k));
   const myUnits = game.hexes.filter(h => h.unit && h.unit.owner === p.id);
   const adj = (h, f) => E.neighbors(h.q, h.r).some(([q, r]) => { const n = E.hexAt(game, q, r); return n && f(n); });
   if (game.phase === 'setup-castle') { if (want('welcome')) { const tc = game.tractCenters[p.homeTract]; return ['welcome', { hex: { q: tc[0], r: tc[1] }, radius: 2.6 }]; } return null; }
   if (game.phase !== 'act') return null;
   const hasMoved = myUnits.some(h => h.unit.moved);
-  if (!ui.sel && game.round === 1 && !hasMoved && want('firstTurn')) { const u = myUnits.find(h => E.validMoves(game, h).length); if (u) return ['firstTurn', { hex: u }]; }
-  if (ui.sel && ui.lit.size && want('movement')) { const k = [...ui.lit.keys()][0]; return ['movement', { hex: hexAtKey(k) }]; }
-  if (hasMoved && !ui.sel && want('gold')) return ['gold', { el: 'hud-gold' }];
-  const homeSel = ui.sel && hexAtKey(ui.sel).holding && hexAtKey(ui.sel).holding.owner === p.id;
-  if ((!ui.sel || homeSel) && !ui.lit.size && p.gold >= 20 && want('building')) return ['building', { hex: homeHex(p.id) }];
+  const selHex = ui.sel ? hexAtKey(ui.sel) : null;
+  if (tutoringLessons()) { const l = tutorLesson(p, myUnits, want); if (l) return l; }
+  const idle = myUnits.find(h => !h.unit.moved && E.validMoves(game, h).length);
+  if (!ui.sel && (tut ? idle : game.round === 1 && !hasMoved) && want('firstTurn')) { const u = idle || myUnits.find(h => E.validMoves(game, h).length); if (u) return ['firstTurn', { hex: u, unit: u.unit.type, round: game.round }]; }
+  if (ui.sel && ui.lit.size && want('movement')) { const k = [...ui.lit.keys()][0]; return ['movement', { hex: hexAtKey(k), unit: selHex && selHex.unit ? selHex.unit.type : null }]; }
+  if (hasMoved && !ui.sel && want('gold') && !tut) return ['gold', { el: 'hud-gold' }];
+  const homeSel = selHex && selHex.holding && selHex.holding.owner === p.id;
+  const canRecruit = ['spearman', 'bowman', 'knight'].some(t => E.canBuildUnit(game, p.id, t).ok);
+  if (tut && homeSel && canRecruit && !$('actionbar').hidden && want('recruit')) return ['recruit', { el: 'actionbar' }];
+  // When to build: an enemy within three tiles, or fewer than two units, says recruit; a quiet
+  // border with an outpost site says build the outpost (people win games; units cost upkeep).
+  const site = tut && myUnits.find(h => !h.holding && E.canBuildHolding(game, h, p.id, 'outpost').ok);
+  const threat = tut && game.hexes.some(h => h.unit && h.unit.owner !== p.id && h.unit.owner >= 0 && game.hexes.some(m => ((m.holding && m.holding.owner === p.id && E.hexDist(m, h) <= 2) || (m.unit && m.unit.owner === p.id && E.hexDist(m, h) <= 1))));
+  const quiet = tut && site && !threat && myUnits.length >= 2 && p.gold >= E.holdingCost(game, p.id, 'outpost');
+  if (tut ? (!ui.sel && canRecruit && !quiet && (!idle || hasMoved)) : ((!ui.sel || homeSel) && !ui.lit.size && p.gold >= 20)) {
+    if (want('building')) { const spawn = E.unitSpawns(game, p.id)[0]; return ['building', { hex: spawn || homeHex(p.id), gold: p.gold, why: threat ? 'An enemy is near your land, so add a unit.' : 'Your army is small, so add a unit.' }]; }
+  }
+  if (tut && site && !ui.sel && !idle && p.gold >= E.holdingCost(game, p.id, 'outpost') && want('outpost')) {
+    return ['outpost', { hex: site, unit: site.unit.type, why: threat ? 'Your units are on your own land.' : 'No enemy is near, so grow instead of recruiting.' }];
+  }
   const off = myUnits.find(h => E.supplyCost(game, h, p.id) > 0);
   if (off && !ui.sel && want('supply')) return ['supply', { hex: off }];
-  if (hasMoved && !ui.lit.size && !ui.hot.size && want('endTurn')) return ['endTurn', { el: 'hud-end' }];
+  if (hasMoved && !ui.lit.size && !ui.hot.size && (!tut || !idle) && want('endTurn')) return ['endTurn', { el: 'hud-end' }];
   const bow = myUnits.find(h => h.unit.type === 'bowman' && !h.unit.attacked);
   if (bow && !ui.sel && want('bowman')) return ['bowman', { hex: bow }];
-  if (game.currentEvent && !ui.sel && want('event')) return ['event', { el: 'hud-round' }];
+  if (game.currentEvent && !ui.sel && want('event')) return ['event', { el: 'hud-round', effect: game.currentEvent.effect }];
   const sieg = myUnits.find(h => (h.holding && h.holding.owner !== p.id) || adj(h, n => n.holding && n.holding.owner !== p.id && n.holding.owner >= 0));
   if (sieg && !ui.sel && want('siege')) { const t = (sieg.holding && sieg.holding.owner !== p.id) ? sieg : E.neighbors(sieg.q, sieg.r).map(([q, r]) => E.hexAt(game, q, r)).find(n => n && n.holding && n.holding.owner !== p.id && n.holding.owner >= 0); return ['siege', { hex: t || sieg }]; }
   const foe = myUnits.find(h => adj(h, n => n.unit && n.unit.owner !== p.id && n.unit.owner >= 0));
-  if (foe && !ui.sel && want('combat')) { const t = E.neighbors(foe.q, foe.r).map(([q, r]) => E.hexAt(game, q, r)).find(n => n && n.unit && n.unit.owner !== p.id && n.unit.owner >= 0); return ['combat', { hex: t || foe }]; }
+  if (foe && !ui.sel && want('combat') && !tut) { const t = E.neighbors(foe.q, foe.r).map(([q, r]) => E.hexAt(game, q, r)).find(n => n && n.unit && n.unit.owner !== p.id && n.unit.owner >= 0); return ['combat', { hex: t || foe }]; }
   const near = myUnits.find(h => adj(h, n => n.holding && n.holding.type === 'castle' && n.holding.owner !== p.id));
   if (near && !ui.sel && want('conquest')) { const t = E.neighbors(near.q, near.r).map(([q, r]) => E.hexAt(game, q, r)).find(n => n && n.holding && n.holding.type === 'castle' && n.holding.owner !== p.id); return ['conquest', { hex: t || near }]; }
+  return null;
+}
+// Lessons are shown in a tutorial game at any round, the first time each one matters.
+const tutoringLessons = () => tutoring();
+function tutorLesson(p, myUnits, want) {
+  // the turn card, the first round one is in play
+  if (game.currentEvent && !ui.sel && want('event')) return ['event', { el: 'hud-round', effect: game.currentEvent.effect }];
+  // an enemy unit within two tiles of one of ours: say what beats it, and whether we can
+  const near2 = (a, b) => E.hexDist(a, b) <= 2;
+  const foes = game.hexes.filter(h => h.unit && h.unit.owner !== p.id && h.unit.owner >= 0 && myUnits.some(m => near2(m, h)));
+  if (foes.length && !ui.sel && want('matchup')) {
+    const f = foes[0], counter = myUnits.find(m => UNIT_BEATS[m.unit.type] === f.unit.type && !m.unit.moved && E.hexDist(m, f) === 1);
+    return ['matchup', { hex: f, foe: f.unit.type, counter: counter ? counter.unit.type : null }];
+  }
+  // a forest a selected unit could walk into, or one next to our units
+  const litForest = [...ui.lit.keys()].map(hexAtKey).find(h => h && h.terrain === 'forest');
+  if (litForest && want('forest')) return ['forest', { hex: litForest }];
   return null;
 }
 function checkTips() {
@@ -6376,7 +6559,8 @@ function checkTips() {
   const c = tipCandidate(); if (!c) return;
   const [k, target] = c;
   E.markTipShown(game, k);
-  ui.spotKey = k; ui.spotTap = !!TIPS[k].tap; ui.spotTarget = target;
+  (ui.turnTips = ui.turnTips || new Set()).add(k);
+  ui.spotKey = k; ui.spotTap = !!tipDef(k).tap; ui.spotTarget = target;
   spotPlace(k, target);
   $('spot').hidden = false;
   $('spot').classList.toggle('tap-through', ui.spotTap);
@@ -6391,16 +6575,23 @@ function spotPlace(k, target) {
   else { const s = toScreen(target.hex); cx = s.x; cy = s.y; rad = (target.radius || 0.9) * HW * view.s; }
   const svg = $('spot-svg');
   svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-  svg.innerHTML = `<defs><mask id="spot-m"><rect width="${w}" height="${h}" fill="#fff"/><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rad.toFixed(1)}" fill="#000"/></mask></defs><rect width="${w}" height="${h}" fill="rgba(14,10,7,.72)" mask="url(#spot-m)"/><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rad.toFixed(1)}" fill="none" stroke="#F1DA96" stroke-width="2" opacity=".8"/>`;
-  const box = $('spot-text'); box.innerHTML = TIPS[k].text;
+  svg.innerHTML = `<defs><mask id="spot-m"><rect width="${w}" height="${h}" fill="#fff"/><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rad.toFixed(1)}" fill="#000"/></mask></defs><rect width="${w}" height="${h}" fill="rgba(14,10,7,.72)" mask="url(#spot-m)"/><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rad.toFixed(1)}" fill="none" stroke="#D7843F" stroke-width="2.5" opacity=".95"/>`;
+  const box = $('spot-text'); box.innerHTML = tipText(k, target);
   box.className = 'callout';
-  const bw = Math.min(320, w * 0.6);
+  const bw = Math.min(400, w * 0.48);
   let left = Math.max(12, Math.min(w - bw - 12, cx - 40));
-  const below = cy < h / 2;
-  box.style.left = left + 'px'; box.style.width = bw + 'px';
-  box.classList.add(below ? 'below' : 'above');
-  box.style.top = below ? (cy + rad + 14) + 'px' : 'auto';
-  box.style.bottom = below ? 'auto' : (h - cy + rad + 14) + 'px';
+  box.style.left = left + 'px'; box.style.width = bw + 'px'; box.style.top = '0px'; box.style.bottom = 'auto';
+  const bh = box.offsetHeight, roomBelow = h - (cy + rad + 14) - 8, roomAbove = cy - rad - 14 - 8;
+  if (bh <= roomBelow && (cy < h / 2 || bh > roomAbove)) { box.classList.add('below'); box.style.top = (cy + rad + 14) + 'px'; }
+  else if (bh <= roomAbove) { box.classList.add('above'); box.style.top = 'auto'; box.style.bottom = (h - cy + rad + 14) + 'px'; }
+  else {
+    // no room above or below the circle: beside it, on the wider side, kept on screen
+    const rightRoom = w - (cx + rad + 14), leftRoom = cx - rad - 14;
+    const sideW = Math.min(bw, Math.max(rightRoom, leftRoom) - 12);
+    box.style.width = sideW + 'px';
+    box.style.left = (rightRoom >= leftRoom ? cx + rad + 14 : cx - rad - 14 - sideW) + 'px';
+    box.style.top = Math.max(8, Math.min(h - box.offsetHeight - 8, cy - box.offsetHeight / 2)) + 'px';
+  }
 }
 function spotHide() { ui.spotKey = null; ui.spotTap = false; ui.spotTarget = null; $('spot').hidden = true; renderCaption(); }
 function closeTip(skipAll) { spotHide(); ui.tipHold = true; if (skipAll && game) { E.skipTips(game); ui.tipsOn = false; } save(); }
@@ -6514,7 +6705,7 @@ document.addEventListener('click', async ev => {
     case 'back': goBack(); break;
     case 'start': startGame(); break;
     case 'count': setup.count = +a1; renderSetup(); break;
-    case 'diff': setup.diff = a1; renderSetup(); break;
+    case 'diff': setup.diff = a1; lsSet('nobles-diff', a1); renderSetup(); break;
     case 'seat': if (+a1 < setup.locked) break; setup.seats[+a1] = a2 === 'ai'; if (!setup.seats.slice(0, setup.count).some(x => !x) && a2 === 'ai') { toast('At least one seat must be human'); setup.seats[+a1] = false; } renderSetup(); break;
     case 'end-turn': if (!ui.busy && isHumanTurn()) { haptic('light'); const e = $('hud-end'); e.classList.remove('stamp'); void e.offsetWidth; e.classList.add('stamp'); await run(() => E.endTurn(game)); } break;
     case 'supply-force': closeSheet(); await run(() => E.endTurn(game, { force: true })); break;
@@ -6999,7 +7190,7 @@ showScreen('title');
   askForPush(); renderOnline(); $('online-code').value = c; showScreen('online');
 })();
 try { N && N.send && N.send({ type: 'ready' }); } catch (e) {}
-window.Nobles = { get game() { return game; }, ui, view, settings, E, run, ON, online, yourSeat, isHumanTurn, showEvent, closeEvent, showRibbon, get vers() { return game && game.version; }, snapshot: () => vis, hexFromScreen, onHexTap, renderAll, toScreen, openSheet, closeSheet, fitHome, get saved() { return saved; } };
+window.Nobles = { get game() { return game; }, ui, view, showVictory, showHouseCard, settings, E, run, ON, online, yourSeat, isHumanTurn, showEvent, closeEvent, showRibbon, get vers() { return game && game.version; }, snapshot: () => vis, hexFromScreen, onHexTap, renderAll, toScreen, openSheet, closeSheet, fitHome, get saved() { return saved; } };
 })();
 
 </script>
