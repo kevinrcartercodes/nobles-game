@@ -6728,20 +6728,37 @@ function closeTip(skipAll) { spotHide(); ui.tipHold = true; if (skipAll && game)
   const ptrs = new Map();
   let drag = null, pinch = null, lastTap = 0, lastTapAt = null, moved = false, vx = 0, vy = 0, raf = 0, lastMove = 0;
   const rectOf = () => { const r = $('frame').getBoundingClientRect(); const z = r.width / ($('frame').clientWidth || r.width) || 1; return { left: r.left, top: r.top, z }; };
+  // A finger is only down while the system says so. iOS can lose a finger-up (a swipe from the edge, a
+  // notification, the board redrawn under the finger); the finger then stayed in `ptrs`, every later tap
+  // counted as the second finger of a pinch, and no unit could be selected again (Kevin, 2026-12-30).
+  // So each new touch first drops the fingers that are no longer there.
+  const startDrag = p => { drag = { x: p.x, y: p.y, tx: view.tx, ty: view.ty, lx: p.x, ly: p.y }; pinch = null; moved = false; vx = vy = 0; lastMove = performance.now(); };
   const zoomTo = (ns, cx, cy) => { ns = Math.max(view.base * 0.6, Math.min(view.base * 3, ns)); view.tx = cx - (cx - view.tx) * (ns / view.s); view.ty = cy - (cy - view.ty) * (ns / view.s); view.s = ns; clampView(); applyView(); };
   el.addEventListener('pointerdown', ev => {
     if (ev.target.closest('.hud')) return;
     ev.preventDefault(); cancelAnimationFrame(raf); cancelAnimationFrame(glideRaf);
-    el.setPointerCapture && el.setPointerCapture(ev.pointerId);
+    try { el.setPointerCapture(ev.pointerId); } catch (e) {}   // the finger may already be gone; the tap still counts
     const r = rectOf(); const p = { x: (ev.clientX - r.left) / r.z, y: (ev.clientY - r.top) / r.z };
+    if (ev.isPrimary) ptrs.clear();   // the first finger down: nothing else can be touching
+    p.x0 = p.x; p.y0 = p.y; p.t0 = performance.now(); p.still = true;
     ptrs.set(ev.pointerId, p);
-    if (ptrs.size === 1) { drag = { x: p.x, y: p.y, tx: view.tx, ty: view.ty, lx: p.x, ly: p.y }; moved = false; vx = vy = 0; lastMove = performance.now(); }
+    if (ptrs.size === 1) startDrag(p);
     else if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), s: view.s, cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2, tx: view.tx, ty: view.ty }; drag = null; moved = true; }
   });
+  // the touch list is the system's own count of fingers (it arrives just after pointerdown)
+  el.addEventListener('touchstart', ev => {
+    // The board acts on pointerup, so the browser's own click that follows is never wanted: near the bottom
+    // of the screen it landed on the action bar that had just opened under the finger, and let the unit go again.
+    if (ev.cancelable && !ev.target.closest('.hud, button, a, input, [data-act]')) ev.preventDefault();
+    if (ev.touches.length >= ptrs.size) return;
+    const live = [...ptrs].slice(-ev.touches.length); ptrs.clear();
+    for (const [id, p] of live) ptrs.set(id, p);
+    if (ptrs.size === 1) startDrag(live[0][1]);
+  }, { passive: false });
   el.addEventListener('pointermove', ev => {
     if (!ptrs.has(ev.pointerId)) return;
-    const r = rectOf(); const p = { x: (ev.clientX - r.left) / r.z, y: (ev.clientY - r.top) / r.z };
-    ptrs.set(ev.pointerId, p);
+    const r = rectOf(); const p = Object.assign(ptrs.get(ev.pointerId), { x: (ev.clientX - r.left) / r.z, y: (ev.clientY - r.top) / r.z });
+    if (Math.hypot(p.x - p.x0, p.y - p.y0) > 8) p.still = false;
     if (ptrs.size === 2 && pinch) {
       const [a, b] = [...ptrs.values()];
       const d = Math.hypot(a.x - b.x, a.y - b.y); const cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
@@ -6757,7 +6774,7 @@ function closeTip(skipAll) { spotHide(); ui.tipHold = true; if (skipAll && game)
   const end = ev => {
     if (!ptrs.has(ev.pointerId)) return;
     const r = rectOf(); const p = { x: (ev.clientX - r.left) / r.z, y: (ev.clientY - r.top) / r.z };
-    ptrs.delete(ev.pointerId);
+    const was = ptrs.get(ev.pointerId); ptrs.delete(ev.pointerId);
     if (ptrs.size === 0) {
       if (!moved && drag) {
         const now = Date.now();
@@ -6774,7 +6791,11 @@ function closeTip(skipAll) { spotHide(); ui.tipHold = true; if (skipAll && game)
         raf = requestAnimationFrame(step);
       }
       drag = null; pinch = null;
-    } else if (ptrs.size === 1) { const [q] = [...ptrs.values()]; drag = { x: q.x, y: q.y, tx: view.tx, ty: view.ty, lx: q.x, ly: q.y }; pinch = null; }
+    } else if (ptrs.size === 1) { const [q] = [...ptrs.values()]; drag = { x: q.x, y: q.y, tx: view.tx, ty: view.ty, lx: q.x, ly: q.y }; pinch = null;
+      // a thumb resting on the board while the other hand taps: still a tap, not a pinch
+      const now = performance.now();
+      if (ev.type === 'pointerup' && was.still && q.still && now - was.t0 < 300 && was.t0 - q.t0 > 400) onHexTap(hexFromScreen(p.x, p.y));
+    }
   };
   el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
   el.addEventListener('wheel', ev => {
