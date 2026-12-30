@@ -1442,8 +1442,8 @@
       <h3 style="color:var(--accent);margin-top:12px">Win Conditions</h3>
       <p>First to reach <b>any one</b> of these wins:</p>
       <table style="margin:8px 0;border-collapse:collapse;width:100%">
-        <tr><td style="padding:4px 12px 4px 0"><b>Population 15</b></td><td>Total pop from all your holdings</td></tr>
-        <tr><td style="padding:4px 12px 4px 0"><b>Income 36</b></td><td>Gold you collect per turn (fiefs + population). 34 in a two-player game.</td></tr>
+        <tr><td style="padding:4px 12px 4px 0"><b>Population 18</b></td><td>Total pop from all your holdings</td></tr>
+        <tr><td style="padding:4px 12px 4px 0"><b>Income 40</b></td><td>Gold you collect per turn (fiefs + population).</td></tr>
         <tr><td style="padding:4px 12px 4px 0"><b>Conquest</b></td><td>Capture any enemy castle — the game ends at once</td></tr>
       </table>
       <p>Population and Income are checked at the <b>end of each round</b>. Conquest is instant.<br>
@@ -1616,8 +1616,8 @@ const HOLDING_TYPES = {
 };
 
 // Three roads to the crown:
-//   Population 15  — build villages, grow the realm
-//   Income 36      — fiefs + population per turn (the sprawl route)
+//   Population 18  — build villages, grow the realm
+//   Income 40      — fiefs + population per turn (the sprawl route)
 //   Conquest       — capture ANY enemy castle. Instant win.
 // The old "Army 8" condition was a turtle path: park eight spearmen on your
 // holdings (0 supply) and wait. Sims showed it almost never raced the others
@@ -1626,8 +1626,8 @@ const HOLDING_TYPES = {
 // Income 36: sims split Population/Income ~50/50 at 3–4 players (40 was 96/4, 35 was 37/64).
 // Two players share a smaller board with no contested middle, so there is less land to tax:
 // at 36 income almost never won (14%); 34 splits ~60/37 with six fights a game (33 was 41/56).
-const WIN_BASE = { pop: 15, income: 36 };
-const WIN_BY_PLAYERS = { 2: { pop: 15, income: 34 } };
+const WIN_BASE = { pop: 18, income: 40 };
+const WIN_BY_PLAYERS = {};   // one finish line at every player count (Kevin, 2026-12-29): 18/40 over 17/40 for more fighting, accepting that ~10% of 2-player AI games run past round 60. No final round.
 const winFor = n => WIN_BY_PLAYERS[n] || WIN_BASE;
 const WIN = {
   get pop()    { return winFor(G && G.players ? G.players.length : 0).pop; },
@@ -1728,7 +1728,7 @@ const EVENTS = [
   { name: 'Fog', cat: 'tempo', effect: 'No Bowman ranged attacks', flag: 'fog', retired: true },
   { name: 'Mud Season', cat: 'tempo', effect: 'All movement capped at 1', flag: 'mud' },
   { name: 'Clear Skies', cat: 'tempo', effect: 'Bowmen ranged attack at range 2', flag: 'clearSkies', retired: true },
-  { name: 'Forced March', cat: 'tempo', effect: '+1 movement for all, and forests no longer stop a move', flag: 'forcedMarch' },
+  { name: 'Forced March', cat: 'tempo', copies: 3, effect: '+1 movement for all, and forests no longer stop a move', flag: 'forcedMarch' },
   { name: 'Peace Treaty', cat: 'tempo', effect: 'No combat or siege this round', flag: 'peace' },
   { name: 'Bumper Harvest', cat: 'accel', effect: '+3g to all',
     resolve: (g) => { g.players.forEach(p => { if (!p.eliminated) p.gold += 3; }); log(g, 'Bumper Harvest: all +3g', 'build'); }},
@@ -1780,8 +1780,26 @@ const EVENTS = [
         p.gold = Math.max(0, p.gold - 3);
         log(g, `Council: ${p.name} most-pointed, −3g`, 'combat');
       } else { log(g, 'Council: tie, no effect'); }
-    }}
+    }},
+  // New cards go at the END: saved games and online rooms store cards by position in this list.
+  { name: 'Call to Arms: Spearmen', cat: 'accel', effect: 'Every house with an empty holding gets a free Spearman', resolve: (g) => callToArms(g, 'spearman') },
+  { name: 'Call to Arms: Bowmen', cat: 'accel', effect: 'Every house with an empty holding gets a free Bowman', resolve: (g) => callToArms(g, 'bowman') },
+  { name: 'Call to Arms: Knights', cat: 'accel', effect: 'Every house with an empty holding gets a free Knight', resolve: (g) => callToArms(g, 'knight') }
 ];
+
+// Call to Arms (Kevin, 2026-12-29): one free unit per house, only where a holding stands empty.
+// Castle first, then village, then outpost. No empty holding, no unit.
+function callToArms(g, type) {
+  g.players.forEach(p => {
+    if (p.eliminated) return;
+    const spot = ['castle', 'village', 'outpost']
+      .map(t => g.hexes.find(h => h.holding && h.holding.type === t && h.holding.owner === p.id && !h.unit))
+      .find(Boolean);
+    if (!spot) { log(g, `Call to Arms: ${p.name} has no empty holding`); return; }
+    spot.unit = { type, owner: p.id, moved: false, attacked: false };   // may act the round it arrives
+    log(g, `Call to Arms: ${p.name} gains a ${type} at their ${spot.holding.type}`, 'build');
+  });
+}
 
 // ============================================================================
 // HEX MATH (axial coords)
@@ -2443,7 +2461,7 @@ function newGame(playerConfigs, difficulty = 'medium') {
   }));
 
   // Build event deck
-  const deck = EVENTS.filter(e => !e.retired);
+  const deck = EVENTS.filter(e => !e.retired).flatMap(e => Array(e.copies || 1).fill(e));
   shuffle(deck);
 
   // Difficulty-based starting gold for AI. Brutal gets the same +10g as Hard —
@@ -2541,6 +2559,11 @@ function unitCost(g, type) {
   if (g.eventFlags.marketDay) c = Math.max(5, c - 5);
   return c;
 }
+// Royal Favor is ONE holding: the first one bought uses it up. Call after paying for any holding.
+function spendRoyalFavor(g, p) {
+  if (g.eventFlags.royalFavor && g.eventFlags.royalFavorTarget === p.id) p._usedRoyalFavor = true;
+}
+
 function holdingCost(g, p, type) {
   let c = HOLDING_TYPES[type].cost;
   if (type === 'village' && p.house.key === 'architect') c = 15;
@@ -3462,7 +3485,7 @@ function aiSpend(g, p) {
         for (const h of upgradable) { const d = hexDist(h, castle); if (d > best) { best = d; target = h; }}
       }
       const res = canBuildHolding(g, target, p, 'village');
-      p.gold -= res.cost;
+      p.gold -= res.cost; spendRoyalFavor(g, p);
       g.componentsUsed.outpost--;
       const dmg = target.holding.damage || 0;
       target.holding = { type: 'village', owner: p.id, damage: dmg };
@@ -3478,7 +3501,7 @@ function aiSpend(g, p) {
     if (candidates.length) {
       const target = candidates[Math.floor(Math.random() * candidates.length)];
       const res = canBuildHolding(g, target, p, 'outpost');
-      p.gold -= res.cost;
+      p.gold -= res.cost; spendRoyalFavor(g, p);
       target.holding = { type: 'outpost', owner: p.id, damage: 0 };
       g.componentsUsed.outpost++;
       log(g, `${p.name} builds an Outpost`, 'build');
@@ -3868,7 +3891,7 @@ function aiActBrutal(g, p) {
 
 function brutalBuildHolding(g, p, t, type) {
   const r = canBuildHolding(g, t, p, type);
-  p.gold -= r.cost;
+  p.gold -= r.cost; spendRoyalFavor(g, p);
   if (type === 'village') { g.componentsUsed.outpost--; t.holding = { type: 'village', owner: p.id, damage: t.holding.damage || 0 }; }
   else t.holding = { type: 'outpost', owner: p.id, damage: 0 };
   g.componentsUsed[type]++;
@@ -4885,7 +4908,7 @@ function renderBuy() {
     makeRow(`outpost — ${holdingCost(G, p, 'outpost')}g${sh}`, !res.ok, res.why || (sh ? SHORT_TIP : ''), () => {
       const r = canBuildHolding(G, hex, p, 'outpost');
       if (!r.ok) { render(); return; }
-      p.gold -= r.cost;
+      p.gold -= r.cost; spendRoyalFavor(G, p);
       hex.holding = { type: 'outpost', owner: p.id, damage: 0 };
       G.componentsUsed.outpost++;
       log(G, `${p.name} builds an outpost`, 'build');
@@ -4901,7 +4924,7 @@ function renderBuy() {
     makeRow(`village (upgrade) — ${holdingCost(G, p, 'village')}g${sh}`, !res.ok, res.why || (sh ? SHORT_TIP : ''), () => {
       const r = canBuildHolding(G, hex, p, 'village');
       if (!r.ok) { render(); return; }
-      p.gold -= r.cost;
+      p.gold -= r.cost; spendRoyalFavor(G, p);
       // return outpost to pool, convert to village (keep any existing damage)
       G.componentsUsed.outpost--;
       const dmg = hex.holding.damage || 0;
