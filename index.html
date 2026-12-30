@@ -4955,7 +4955,7 @@ const hexAtKey = k => { const [q, r] = k.split(',').map(Number); return E.hexAt(
 const grassVar = h => 1 + ((Math.abs(h.q * 7 + h.r * 13 + h.q * h.r)) % 3);
 // ---------------------------------------------------------------- music
 // Six quiet tracks, shuffled; every track is heard before any comes round again. In the iPhone app
-// the native side plays them (app/src/music.ts), so they work offline and obey the silent switch.
+// the native side plays them (app/src/music.ts), so they work offline, and on silent mode too.
 const TRACKS = ['bards-tale', 'old-tower-inn', 'exploration', 'harvest-season', 'kings-feast', 'battle'];
 let audio = null, bag = [], lastTrack = '', touched = false, trackFails = 0;
 function nextTrack() {
@@ -4981,7 +4981,20 @@ function syncMusic() {
   }
   if (audio.paused) audio.play().catch(() => {});
 }
-for (const type of ['click', 'keydown']) document.addEventListener(type, () => { if (!touched) { touched = true; syncMusic(); } });
+// A soft bell when a turn card comes up. The music button silences it too: one switch for all sound.
+let bell = null;
+function readyBell() {   // iPhone Safari only lets a sound play later if it was first started by a tap
+  if (N && N.send) return;
+  bell = new Audio('music/bell.m4a'); bell.preload = 'auto'; bell.muted = true;
+  const set = () => { bell.pause(); bell.currentTime = 0; bell.muted = false; };
+  bell.play().then(set, set);
+}
+function ringBell() {
+  if (!settings.music || document.hidden) return;
+  if (N && N.send) { try { N.send({ type: 'bell' }); } catch (e) {} return; }
+  if (bell) { bell.muted = false; bell.currentTime = 0; bell.play().catch(() => {}); }
+}
+for (const type of ['click', 'keydown']) document.addEventListener(type, () => { if (!touched) { touched = true; syncMusic(); readyBell(); } });
 document.addEventListener('visibilitychange', syncMusic);
 const haptic = s => { if (!settings.haptics) return; try { N && N.haptic && N.haptic(s); } catch (e) {} };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -6389,7 +6402,7 @@ async function playEffects(effects, paced) {
       case 'income': { applyToVis(e); renderHud(); coins(e.player, e.gold); await sleep(paced ? 200 : 0); break; }
       case 'turn': { applyToVis(e); renderHud(); break; }
       case 'round': { if (!effects.some(x => x.type === 'event') && $('v-event').hidden) toast(`Round ${e.n}`, 1400); await sleep(paced ? 200 : 0); break; }
-      case 'event': { renderHud(); await showEvent(e); break; }
+      case 'event': { renderHud(); ringBell(); await showEvent(e); break; }
       case 'victory': break;
       default: applyToVis(e);
     }
@@ -7033,7 +7046,7 @@ async function applyRemote(state) {
   else if (choosing) { if (yourSeat()) { await seatedNow(); return; } renderClaim(); }
   // The event modal fires inside the turn that ends a round, which happens in
   // one browser only. Everyone else sees the round tick over in the snapshot.
-  else if (game.round > prevRound && game.currentEvent && game.eventAge === 0 && game.phase === 'act') showEvent(null);
+  else if (game.round > prevRound && game.currentEvent && game.eventAge === 0 && game.phase === 'act') { ringBell(); showEvent(null); }
   await afterCommand();
 }
 function renderOnline() {
